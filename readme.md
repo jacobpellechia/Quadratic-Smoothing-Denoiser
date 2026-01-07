@@ -2,16 +2,12 @@
 
 This repo implements a simple convex denoising model using a bi-criterion weighted-sum objective:
 
-\[
-\min_x \ \|x - x_{\mathrm{cor}}\|_2^2 + \delta \|Dx\|_2^2
-\]
 
-- The first term fits the denoised signal `x` to the corrupted signal `x_cor` (least-squares).
-- The second term penalizes rapid changes in `x` using a first-difference (bidiagonal) operator `D`, encouraging smoothness.
-- Sweeping `\delta` traces out a trade-off curve between data-fit and smoothness (a standard scalarization approach for multi-objective convex problems). :contentReference[oaicite:0]{index=0}
+- The first term fits the denoised signal x to the corrupted signal c_cor (least-squares).
+- The second term penalizes rapid changes in x using a first-difference (bidiagonal) operator D, encouraging smoothness.
+- Sweeping delta traces out a trade-off curve between data-fit and smoothness (a standard scalarization approach for multi-objective convex problems).
 
 The optimization problem is convex and is solved with CVXPY, using OSQP for the quadratic program. :contentReference[oaicite:1]{index=1}
-
 
 ## Project Structure
 
